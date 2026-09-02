@@ -3,6 +3,7 @@ use serde_derive::{self, Serialize};
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
+/// flutter_rust_bridge:json_serializable
 pub struct Collection {
     pub name: String,
     pub folders: Vec<Folder>,
@@ -10,6 +11,7 @@ pub struct Collection {
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
+/// flutter_rust_bridge:json_serializable
 pub struct Folder {
     pub name: String,
     pub questions: Vec<Question>,
@@ -37,6 +39,7 @@ pub enum QuestionType {
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
+/// flutter_rust_bridge:json_serializable
 pub struct Question {
     pub text: String,
     #[serde(rename = "type")]
@@ -49,6 +52,7 @@ pub struct Question {
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
+/// flutter_rust_bridge:json_serializable
 pub struct AnswerWrapper {
     pub single_answer: Option<String>,
     pub text_answers: Vec<String>,
@@ -57,6 +61,7 @@ pub struct AnswerWrapper {
 
 #[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
+/// flutter_rust_bridge:json_serializable
 pub struct Answer {
     pub answer_index: i32,
     pub option_index: i32,

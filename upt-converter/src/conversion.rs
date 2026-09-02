@@ -13,12 +13,29 @@ use crate::{
     unipol,
 };
 
+/// flutter_rust_bridge:ignore
 pub fn convert_raw(content: &str) -> Result<crate::unipol::Export, ConvertError> {
     let result: crate::unipol::Export = from_str(content)?;
     Ok(result)
 }
 
+pub fn convert(content: &str, name: &str) -> Result<Collection, ConvertError> {
+    let export = convert_raw(content)?;
+    let collection = Collection::new(name, export)?;
+    Ok(collection)
+}
+
+pub fn convert_utf16(utf16: &[u8], name: &str) -> Result<Collection, ConvertError> {
+    let content = utf16string::WStr::<utf16string::LE>::from_utf16(utf16)
+        .unwrap()
+        .to_utf8()
+        .replace("utf-16", "utf-8");
+    let collection = convert(&content, name)?;
+    Ok(collection)
+}
+
 impl Collection {
+    /// flutter_rust_bridge:ignore
     pub fn new(name: &str, export: unipol::Export) -> Result<Collection, UnipolError> {
         let folders = export.flatten_folders()?;
         let folders = folders
@@ -36,6 +53,7 @@ impl Collection {
     /// Creates a collection with errors included
     ///
     /// Errors is a vec of errors for each folder (corresponding to `collection.folders`)
+    /// flutter_rust_bridge:ignore
     pub fn new_with_error_details(
         name: &str,
         export: unipol::Export,
