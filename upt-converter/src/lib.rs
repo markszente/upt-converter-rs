@@ -2,6 +2,7 @@
 
 pub mod conversion;
 pub mod error;
+pub mod export;
 pub mod model;
 /// flutter_rust_bridge:ignore
 pub mod unipol;
